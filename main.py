@@ -14,8 +14,10 @@ def main() -> None:
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     destination = output_dir / "entry.png"
+    if not source.is_file():
+        raise FileNotFoundError(f"Missing entry image: {source}")
     shutil.copyfile(source, destination)
-    print(f"Wrote {destination} ({destination.stat().st_size} bytes)")
+    print(f"Loaf achieved: wrote {destination} ({destination.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
